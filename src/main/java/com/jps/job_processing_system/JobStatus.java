@@ -1,4 +1,4 @@
-package com.jps.jobprocessor.job;
+package com.jps.job_processing_system;
 
 import java.util.Set;
 
