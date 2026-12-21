@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: job-processor
+  datasource:
+    url: jdbc:postgresql://localhost:5432/jobs
+    username: jobs
+    password: jobs
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics
+  endpoint:
+    health:
+      show-details: always
