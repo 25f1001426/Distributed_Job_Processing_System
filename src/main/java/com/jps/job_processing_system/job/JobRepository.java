@@ -1,4 +1,4 @@
-package com.jps.job_processing_system;
+package com.jps.job_processing_system.job;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

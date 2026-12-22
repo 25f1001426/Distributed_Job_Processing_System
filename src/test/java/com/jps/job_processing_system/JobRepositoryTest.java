@@ -11,6 +11,10 @@ import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 
+import com.jps.job_processing_system.job.Job;
+import com.jps.job_processing_system.job.JobRepository;
+import com.jps.job_processing_system.job.JobStatus;
+
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.*;

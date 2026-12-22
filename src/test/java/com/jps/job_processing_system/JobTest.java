@@ -1,6 +1,11 @@
 package com.jps.job_processing_system;
 
 import org.junit.jupiter.api.Test;
+
+import com.jps.job_processing_system.job.IllegalJobTransitionException;
+import com.jps.job_processing_system.job.Job;
+import com.jps.job_processing_system.job.JobStatus;
+
 import java.util.Map;
 
 import static org.assertj.core.api.Assertions.*;
