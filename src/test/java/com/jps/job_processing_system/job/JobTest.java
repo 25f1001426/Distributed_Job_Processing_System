@@ -1,4 +1,4 @@
-package com.jps.job_processing_system;
+package com.jps.job_processing_system.job;
 
 import org.junit.jupiter.api.Test;
 
