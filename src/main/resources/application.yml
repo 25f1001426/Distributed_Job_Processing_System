@@ -2,7 +2,7 @@ spring:
   application:
     name: job-processor
   datasource:
-    url: jdbc:postgresql://localhost:5432/jobs
+    url: jdbc:postgresql://localhost:5433/jobs
     username: jobs
     password: jobs
   jpa:
