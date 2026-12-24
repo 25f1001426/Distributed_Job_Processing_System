@@ -1,5 +1,5 @@
 package com.jps.job_processing_system.outbox;
-
+import com.jps.job_processing_system.messaging.RabbitConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.AmqpException;
