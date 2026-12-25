@@ -19,6 +19,18 @@ spring:
     username: guest
     password: guest
     publisher-confirm-type: correlated
+    spring:
+      rabbitmq:
+        listener:
+          simple:
+            acknowledge-mode: manual
+            prefetch: 1
+            concurrency: 1
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 1
+        concurrency: 1
 
 management:
   endpoints:
