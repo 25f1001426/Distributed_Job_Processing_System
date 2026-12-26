@@ -1,3 +1,6 @@
+app:
+  retry:
+    delays: 2s,4s,8s,16s
 spring:
   application:
     name: job-processor
