@@ -3,6 +3,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import com.jps.job_processing_system.outbox.OutboxEvent;
+import com.jps.job_processing_system.outbox.OutboxEventRepository;
+import com.jps.job_processing_system.messaging.*;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -14,9 +18,14 @@ public class JobExecutionService {
     private static final int MAX_ERROR_LENGTH = 2000;
 
     private final JobRepository repo;
+    private final OutboxEventRepository outbox;
+    private final RetryPolicy retryPolicy;
 
-    public JobExecutionService(JobRepository repo){
+
+    public JobExecutionService(JobRepository repo, OutboxEventRepository outbox, RetryPolicy retryPolicy) {
         this.repo = repo;
+        this.outbox = outbox;
+        this.retryPolicy = retryPolicy;
     }
     @Transactional
     public Optional<ClaimedJob> claim(UUID jobId){
@@ -41,6 +50,10 @@ public class JobExecutionService {
     public JobStatus fail(UUID jobId, String error) {
         Job job = repo.findById(jobId).orElseThrow(() -> new JobNotFoundException(jobId));
         job.markFailed(error.length() > MAX_ERROR_LENGTH ? error.substring(0, MAX_ERROR_LENGTH) : error);
+        if (job.getStatus() == JobStatus.RETRYING) {
+        // Same transaction as the status change: no RETRYING job without a scheduled retry.
+        outbox.save(new OutboxEvent(job.getId(), retryPolicy.routingKeyFor(job.getAttempts())));
+        }
         return job.getStatus();
     }
 }
