@@ -46,13 +46,15 @@ public class JobExecutionService {
     public void complete(UUID jobId, Map<String, Object> result) {
         repo.findById(jobId).orElseThrow(() -> new JobNotFoundException(jobId)).markSucceeded(result);
     }
-    @Transactional
+   @Transactional
     public JobStatus fail(UUID jobId, String error) {
         Job job = repo.findById(jobId).orElseThrow(() -> new JobNotFoundException(jobId));
         job.markFailed(error.length() > MAX_ERROR_LENGTH ? error.substring(0, MAX_ERROR_LENGTH) : error);
+
         if (job.getStatus() == JobStatus.RETRYING) {
-        // Same transaction as the status change: no RETRYING job without a scheduled retry.
-        outbox.save(new OutboxEvent(job.getId(), retryPolicy.routingKeyFor(job.getAttempts())));
+            outbox.save(new OutboxEvent(job.getId(), retryPolicy.routingKeyFor(job.getAttempts())));
+        } else if (job.getStatus() == JobStatus.DEAD) {
+            outbox.save(new OutboxEvent(job.getId(), RabbitConfig.DEAD_ROUTING_KEY));
         }
         return job.getStatus();
     }
