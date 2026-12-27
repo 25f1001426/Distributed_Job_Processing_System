@@ -69,4 +69,8 @@ public class RabbitConfig {
         }
         return new Declarables(declarables);
     }
+    @Bean
+    Binding deadLetterViaJobsExchange() {
+        return BindingBuilder.bind(deadLetterQueue()).to(jobsExchange()).with(DEAD_ROUTING_KEY);
+}
 }
