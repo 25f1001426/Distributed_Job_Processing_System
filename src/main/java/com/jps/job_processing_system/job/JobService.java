@@ -1,12 +1,9 @@
 package com.jps.job_processing_system.job;
-
 import java.util.Map;
 import java.util.UUID;
-
 import org.springframework.data.domain.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import com.jps.job_processing_system.outbox.OutboxEventRepository;
 import com.jps.job_processing_system.messaging.RabbitConfig;
 import com.jps.job_processing_system.outbox.OutboxEvent;
