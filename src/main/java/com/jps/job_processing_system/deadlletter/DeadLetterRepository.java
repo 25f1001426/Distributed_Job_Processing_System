@@ -1,4 +1,4 @@
-package com.jps.job_processing_system.deadlletter;o
+package com.jps.job_processing_system.deadlletter;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
